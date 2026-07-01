@@ -26,7 +26,7 @@ export default function Home() {
 
   const GetData = async () => {
     try {
-      const res = await axios.get("http://localhost:3000/api/students");
+      const res = await axios.get("/api/students");
       setStudents(res.data.data || []);
     } catch (error) {
       console.log(error);
@@ -36,7 +36,7 @@ export default function Home() {
   const DeleteStudent = async (id: string) => {
     if (confirm("Are you sure you want to delete this student?")) {
       try {
-        await axios.delete(`http://localhost:3000/api/students/${id}`);
+        await axios.delete(`/api/students/${id}`);
         alert("Student Deleted Successfully");
         GetData();
       } catch (error) {
@@ -51,7 +51,7 @@ export default function Home() {
       return;
     }
     try {
-      await axios.post("http://localhost:3000/api/students", {
+      await axios.post("/api/students", {
         FullName,
         Email,
         Phone: Number(Phone),
